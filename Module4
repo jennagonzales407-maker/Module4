@@ -1,0 +1,329 @@
+<!DOCTYPE html> 
+
+<html> 
+
+<body> 
+
+<h1>My First JavaScript</h1> 
+
+You can put all of this in a single `.html` file and open it in your browser. 
+
+<!DOCTYPE html> 
+
+<html lang="en"> 
+
+<head> 
+
+  <meta charset="UTF-8" /> 
+
+  <title>Tip Calculator</title> 
+
+  <style> 
+
+    body { 
+
+      font-family: Arial, sans-serif; 
+
+      margin: 20px; 
+
+    } 
+
+    label { 
+
+      display: block; 
+
+      margin-top: 10px; 
+
+    } 
+
+    input, select, button { 
+
+      margin-top: 5px; 
+
+    } 
+
+    #message { 
+
+      margin-top: 15px; 
+
+      font-weight: bold; 
+
+    } 
+
+    #error { 
+
+      margin-top: 10px; 
+
+      color: red; 
+
+      font-weight: bold; 
+
+    } 
+
+  </style> 
+
+</head> 
+
+<body> 
+
+  <h1>Tip Calculator</h1> 
+
+  
+
+  <label for="amount">Service Amount ($5.00 - $500.00):</label> 
+
+  <input type="text" id="amount" placeholder="e.g., 45.50" /> 
+
+  
+
+  <label for="quality">Service Quality:</label> 
+
+  <select id="quality"> 
+
+    <option value="">-- Select quality --</option> 
+
+    <option value="poor">Poor</option> 
+
+    <option value="average">Average</option> 
+
+    <option value="good">Good</option> 
+
+    <option value="excellent">Excellent</option> 
+
+  </select> 
+
+  
+
+     
+
+   
+
+  
+
+  <button id="calcBtn">Calculate Tip</button> 
+
+  
+
+  <div id="error"></div> 
+
+  <div id="message"></div> 
+
+  
+
+  <script> 
+
+    // Function to verify a valid service quality was entered 
+
+    function verifyServiceQuality(quality) { 
+
+      const validQualities = { 
+
+        poor: 0.10, 
+
+        average: 0.15, 
+
+        good: 0.18, 
+
+        excellent: 0.20 
+
+      }; 
+
+  
+
+      if (!quality) { 
+
+        displayError("Please select a service quality."); 
+
+        return null; 
+
+      } 
+
+  
+
+      if (!validQualities.hasOwnProperty(quality)) { 
+
+        displayError("Invalid service quality. Please choose poor, average, good, or excellent."); 
+
+        return null; 
+
+      } 
+
+  
+
+      return quality; // valid 
+
+    } 
+
+  
+
+    // Function to verify a service amount between $5.00 and $500.00 was entered 
+
+    function verifyServiceAmount(amountStr) { 
+
+      if (!amountStr) { 
+
+        displayError("Please enter a service amount."); 
+
+        return null; 
+
+      } 
+
+  
+
+      const amount = parseFloat(amountStr); 
+
+  
+
+      if (isNaN(amount)) { 
+
+        displayError("Invalid amount. Please enter a numeric value."); 
+
+        return null; 
+
+      } 
+
+  
+
+      if (amount < 5.0 || amount > 500.0) { 
+
+        displayError("Invalid amount. Please enter a value between $5.00 and $500.00."); 
+
+        return null; 
+
+      } 
+
+  
+
+      return amount; // valid 
+
+    } 
+
+  
+
+    // Function to calculate the tip amount and return the value 
+
+    function calculateTip(amount, serviceQuality) { 
+
+      const qualityToRate = { 
+
+        poor: 0.10, 
+
+        average: 0.15, 
+
+        good: 0.18, 
+
+        excellent: 0.20 
+
+      }; 
+
+  
+
+      const rate = qualityToRate[serviceQuality]; 
+
+      return amount * rate; 
+
+    } 
+
+  
+
+    // Helper functions to show messages on the page 
+
+    function displayError(msg) { 
+
+      const errorDiv = document.getElementById("error"); 
+
+      const messageDiv = document.getElementById("message"); 
+
+      errorDiv.textContent = msg; 
+
+      messageDiv.textContent = ""; // clear any old success message 
+
+    } 
+
+  
+
+    function clearError() { 
+
+      document.getElementById("error").textContent = ""; 
+
+    } 
+
+  
+
+    function displayMessage(msg) { 
+
+      const messageDiv = document.getElementById("message"); 
+
+      const errorDiv = document.getElementById("error"); 
+
+      messageDiv.textContent = msg; 
+
+      errorDiv.textContent = ""; // clear any old error message 
+
+    } 
+
+  
+
+    // Main logic: run when button is clicked 
+
+    document.getElementById("calcBtn").addEventListener("click", function () { 
+
+      clearError(); 
+
+  
+
+      const amountInput = document.getElementById("amount").value; 
+
+      const qualityInput = document.getElementById("quality").value; // value from <select> 
+
+  
+
+      const validQuality = verifyServiceQuality(qualityInput); 
+
+      if (validQuality === null) { 
+
+        // Invalid quality: end the code (just stop here) 
+
+        return; 
+
+      } 
+
+  
+
+      const validAmount = verifyServiceAmount(amountInput); 
+
+      if (validAmount === null) { 
+
+        // Invalid amount: end the code (just stop here) 
+
+        return; 
+
+      } 
+
+  
+
+      // Both values are valid: calculate tip and display descriptive message 
+
+      const tipAmount = calculateTip(validAmount, validQuality); 
+
+  
+
+      const message = 
+
+        "For a service amount of $" + validAmount.toFixed(2) + 
+
+        " with " + validQuality + " service, the recommended tip is $" + 
+
+        tipAmount.toFixed(2) + "."; 
+
+  
+
+      displayMessage(message); 
+
+    }); 
+
+  </script> 
+
+</body> 
+
+</html> 
